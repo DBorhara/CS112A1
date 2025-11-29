@@ -1,0 +1,53 @@
+1 - readStockData()
+    For all following tests, they will use these input files and initial balance values, in this order.
+    i.e. test 2a will use input1.csv, test 5c will use input3.csv, test 7d will use stock_data.csv, etc...
+    a) input1.csv, $1000
+    b) input2.csv, $2000
+    c) input3.csv, $5000
+    d) stock_data.csv, $10000
+
+2 - nextDay()
+    a) advance 5 days
+    b) advance 20 days (end game)
+    c) advance 1512 days (end game)
+    d) advance 20 days
+
+2 - updateBalance()
+    a) BUY, 10, $9
+    b) SELL, 20, $19
+    c) BUY, 30, $29
+    d) SELL, 40. $39
+
+3 - buyStock()
+    a) advance 1 day, buy 5 SONY -> advance 2 days, buy 10 MSFT -> advance 1 day, buy 5 VZ. 
+    b) advance 2 day, buy 2 KO -> advance 3 days, buy 6 AMZN -> advance 4 day, buy 4 SPOT. 
+    c) advance 3 day, buy 5 HAS -> advance 4 days, buy 10 GOOGL -> advance 5 day, buy 5 DIS. 
+    d) advance 4 day, buy 8000 GME -> advance 5 days, buy 1 NFLX -> advance 6 day, buy 1000 GME.
+    
+4 - sellStock()
+    a) advance 1 day, buy 5 SONY -> advance 2 days, buy 10 MSFT -> advance 1 day, buy 5 VZ.
+          advance 1 day, sell 5 SONY -> advance 2 days, sell 8 MSFT -> advance 3 days, sell 4 VZ 
+    b) advance 2 day, buy 2 KO -> advance 3 days, buy 6 AMZN -> advance 4 day, buy 4 SPOT.
+          advance 1 day, sell 2 KO -> advance 2 days, sell 6 GME -> advance 2 days, sell 4 SPOT 
+    c) advance 3 day, buy 5 HAS -> advance 4 days, buy 10 GOOGL -> advance 5 day, buy 5 DIS.
+          advance 10 day, sell 20 HAS -> advance 20 days, sell 10 GOOGL -> advance 30 days, sell 10 DIS
+    d) advance 4 day, buy 8000 GME -> advance 5 days, buy 1 NFLX -> advance 6 day, buy 1000 GME.
+          advance 140 day, sell 7000 GME -> advance 25 days, sell 1 KO -> advance 30 days, sell 750 GME
+
+5 - addTransaction()
+    This method uses the same test inputs as sellStock(). Run the above, then view the transactions list to make sure the transactions correctly appear.
+        NOTE: Some transactions may not be successful, by design. View autolab hints for failed casses to see the correct transactions list for each testcase.
+    
+6 - calculateROI()
+    a) advance 1 day, buy 5 SONY -> advance 2 days, buy 10 MSFT -> advance 1 day, buy 5 VZ. 
+          advance 5 days, calculateROI("SONY")
+    b) advance 2 day, buy 2 KO -> advance 3 days, buy 6 AMZN -> advance 4 day, buy 4 SPOT. 
+          advance 5 days, calculateROI("AMZN")
+    c) advance 3 day, buy 5 HAS -> advance 4 days, buy 10 GOOGL -> advance 5 day, buy 5 DIS. 
+          advance 200 days, calculateROI("GOOGL")
+    d) advance 4 day, buy 8000 GME -> advance 5 days, buy 1 NFLX -> advance 6 day, buy 1000 GME.
+          advance 140 days, calculateROI("GME")
+        
+7 - findExtrema()
+    This method uses the same test inputs as buyStock(). Run the above, then view the extrema list to make sure they correctly appear.
+        NOTE: Some transactions may not be successful, by design. View autolab hints for failed casses to see the correct extrema array for each testcase.
